@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir \"c:\\Users\\uzoik\\Desktop\\port\\screenshots\")",
+      "Bash(move \"Screenshot (2).png\" \"villapark-light.png\")",
+      "Bash(move \"Screenshot (3).png\" \"villapark-dark.png\")",
+      "Bash(move \"Screenshot (4).png\" \"villapark-admin-login.png\")",
+      "Bash(move \"Screenshot (5).png\" \"villapark-admin-inventory.png\")",
+      "Bash(move \"Screenshot (6).png\" \"villapark-admin-add.png\")",
+      "Bash(move:*)",
+      "Bash(mv:*)",
+      "Bash(git init:*)",
+      "Bash(git add:*)",
+      "Bash(git commit -m \"$(cat <<''EOF''\nInitial commit: Backend Software Engineer portfolio\n\nAdd professional portfolio website featuring:\n- Responsive design with light/dark mode support\n- Project showcase with live demos and screenshots\n- Villa Park Menu and VPMS projects with galleries\n- Interactive lightbox for viewing screenshots\n- Experience, tech stack, and contact sections\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nCo-Authored-By: Claude <noreply@anthropic.com>\nEOF\n)\")",
+      "Bash(gh --version:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
