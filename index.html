@@ -1,762 +1,845 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Backend Software Engineer specializing in Java Spring Boot, Node.js, REST APIs, and microservices. Building scalable, production-ready systems.">
-<title>Uzochukwu Ikemdinachi – Backend Software Engineer</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#fafbfc;
-  --surface:#ffffff;
-  --ink:#0d1117;
-  --ink-secondary:#1f2937;
-  --muted:#6b7280;
-  --muted-light:#9ca3af;
-  --line:#e5e7eb;
-  --line-dark:#d1d5db;
-  --accent:#2563eb;
-  --accent-hover:#1d4ed8;
-  --accent-light:#dbeafe;
-  --success:#10b981;
-  --success-light:#d1fae5;
-  --code-bg:#f3f4f6;
-  --shadow:0 1px 3px rgba(0,0,0,0.1);
-  --shadow-lg:0 10px 25px rgba(0,0,0,0.08);
-  box-sizing:border-box;
-  color-scheme:light;
-}
-
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg:#0d1117;
-    --surface:#161b22;
-    --ink:#f0f6fc;
-    --ink-secondary:#e6edf3;
-    --muted:#8b949e;
-    --muted-light:#6e7681;
-    --line:#30363d;
-    --line-dark:#21262d;
-    --accent:#58a6ff;
-    --accent-hover:#79c0ff;
-    --accent-light:#1f2d3d;
-    --success:#3fb950;
-    --success-light:#1a3a2e;
-    --code-bg:#161b22;
-    --shadow:0 1px 3px rgba(0,0,0,0.3);
-    --shadow-lg:0 10px 25px rgba(0,0,0,0.3);
-    color-scheme:dark;
-  }
-}
-
-:root[data-theme="dark"]{
-  --bg:#0d1117;
-  --surface:#161b22;
-  --ink:#f0f6fc;
-  --ink-secondary:#e6edf3;
-  --muted:#8b949e;
-  --muted-light:#6e7681;
-  --line:#30363d;
-  --line-dark:#21262d;
-  --accent:#58a6ff;
-  --accent-hover:#79c0ff;
-  --accent-light:#1f2d3d;
-  --success:#3fb950;
-  --success-light:#1a3a2e;
-  --code-bg:#161b22;
-  --shadow:0 1px 3px rgba(0,0,0,0.3);
-  --shadow-lg:0 10px 25px rgba(0,0,0,0.3);
-  color-scheme:dark;
-}
-
-* { box-sizing:border-box; margin:0; padding:0; }
-
-html { scroll-behavior:smooth; scroll-padding-top:80px; }
-
-body {
-  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
-  background:var(--bg);
-  color:var(--ink);
-  line-height:1.7;
-  font-size:16px;
-  -webkit-font-smoothing:antialiased;
-  overflow-wrap:break-word;
-}
-
-img { max-width:100%; display:block; }
-
-.project-route, .code-header, .contact-link { overflow-wrap:anywhere; }
-
-.mono { font-family:'JetBrains Mono',ui-monospace,Menlo,Monaco,monospace; }
-
-.container {
-  max-width:1100px;
-  margin:0 auto;
-  padding:0 max(24px, env(safe-area-inset-right)) 0 max(24px, env(safe-area-inset-left));
-}
-
-/* Navigation */
-nav {
-  position:sticky;
-  top:0;
-  background:var(--bg);
-  backdrop-filter:blur(10px);
-  border-bottom:1px solid var(--line);
-  z-index:100;
-  padding:16px 0;
-}
-
-nav .container {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:20px;
-}
-
-nav .brand {
-  font-weight:700;
-  font-size:18px;
-  color:var(--ink);
-}
-
-nav .links {
-  display:flex;
-  gap:32px;
-  align-items:center;
-}
-
-nav a {
-  color:var(--muted);
-  text-decoration:none;
-  font-weight:500;
-  font-size:15px;
-  transition:color 0.2s;
-}
-
-nav a:hover { color:var(--accent); }
-
-/* Hero Section */
-.hero {
-  padding:80px 0 60px;
-}
-
-.hero-badge {
-  display:inline-block;
-  background:var(--success-light);
-  color:var(--success);
-  padding:6px 14px;
-  border-radius:20px;
-  font-size:13px;
-  font-weight:600;
-  margin-bottom:20px;
-}
-
-h1 {
-  font-size:clamp(2.5rem,6vw,3.75rem);
-  font-weight:800;
-  line-height:1.1;
-  margin-bottom:20px;
-  color:var(--ink);
-  letter-spacing:-0.03em;
-}
-
-.hero-subtitle {
-  font-size:clamp(1.1rem,2.5vw,1.35rem);
-  color:var(--muted);
-  max-width:720px;
-  margin-bottom:28px;
-  line-height:1.6;
-}
-
-.hero-highlight {
-  background:var(--code-bg);
-  border:1px solid var(--line);
-  border-radius:12px;
-  padding:24px;
-  margin:32px 0;
-  box-shadow:var(--shadow);
-}
-
-.code-header {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:16px;
-  padding-bottom:12px;
-  border-bottom:1px solid var(--line);
-  flex-wrap:wrap;
-  gap:10px;
-}
-
-.code-method {
-  color:var(--success);
-  font-weight:600;
-  font-size:14px;
-}
-
-.code-status {
-  color:var(--success);
-  font-size:13px;
-  font-weight:500;
-}
-
-.hero-highlight pre {
-  overflow-x:auto;
-  font-size:14px;
-  line-height:1.7;
-}
-
-.code-key { color:var(--accent); }
-.code-string { color:#d97706; }
-.code-boolean { color:var(--success); }
-
-.cta-buttons {
-  display:flex;
-  gap:12px;
-  flex-wrap:wrap;
-  margin-top:32px;
-}
-
-.btn {
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  padding:12px 24px;
-  border-radius:8px;
-  font-weight:600;
-  font-size:15px;
-  text-decoration:none;
-  transition:all 0.2s;
-  border:2px solid transparent;
-}
-
-.btn-primary {
-  background:var(--accent);
-  color:#ffffff;
-  border-color:var(--accent);
-}
-
-.btn-primary:hover {
-  background:var(--accent-hover);
-  transform:translateY(-1px);
-  box-shadow:var(--shadow-lg);
-}
-
-.btn-secondary {
-  background:transparent;
-  color:var(--accent);
-  border-color:var(--accent);
-}
-
-.btn-secondary:hover {
-  background:var(--accent-light);
-}
-
-/* Section Styling */
-section {
-  padding:80px 0;
-  border-top:1px solid var(--line);
-}
-
-h2 {
-  font-size:2rem;
-  font-weight:800;
-  margin-bottom:40px;
-  color:var(--ink);
-  letter-spacing:-0.02em;
-}
-
-.section-intro {
-  font-size:1.1rem;
-  color:var(--muted);
-  max-width:700px;
-  margin-bottom:48px;
-  line-height:1.7;
-}
-
-/* Experience Timeline */
-.timeline {
-  position:relative;
-  padding-left:0;
-}
-
-.timeline-item {
-  display:grid;
-  grid-template-columns:180px 1fr;
-  gap:40px;
-  padding:32px 0;
-  border-bottom:1px solid var(--line);
-}
-
-.timeline-item:last-child {
-  border-bottom:none;
-}
-
-.timeline-date {
-  color:var(--muted);
-  font-weight:600;
-  font-size:14px;
-  padding-top:4px;
-}
-
-.timeline-content h3 {
-  font-size:1.3rem;
-  font-weight:700;
-  color:var(--ink);
-  margin-bottom:4px;
-}
-
-.timeline-company {
-  color:var(--accent);
-  font-weight:600;
-  margin-bottom:16px;
-  display:block;
-}
-
-.timeline-content ul {
-  list-style:none;
-}
-
-.timeline-content li {
-  position:relative;
-  padding-left:24px;
-  margin-bottom:12px;
-  color:var(--ink-secondary);
-}
-
-.timeline-content li:before {
-  content:"→";
-  position:absolute;
-  left:0;
-  color:var(--accent);
-  font-weight:600;
-}
-
-.achievement {
-  background:var(--accent-light);
-  border-left:3px solid var(--accent);
-  padding:12px 16px;
-  margin-top:16px;
-  border-radius:4px;
-}
-
-.achievement strong {
-  color:var(--accent);
-  font-weight:700;
-}
-
-/* Projects Grid */
-.projects-grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));
-  gap:28px;
-}
-
-.project-card {
-  background:var(--surface);
-  border:1px solid var(--line);
-  border-radius:12px;
-  padding:28px;
-  transition:all 0.3s;
-  box-shadow:var(--shadow);
-  display:flex;
-  flex-direction:column;
-}
-
-.project-card:hover {
-  transform:translateY(-4px);
-  box-shadow:var(--shadow-lg);
-  border-color:var(--accent);
-}
-
-.project-featured {
-  background:var(--accent-light);
-  border-color:var(--accent);
-  position:relative;
-  overflow:hidden;
-}
-
-.featured-badge {
-  position:absolute;
-  top:16px;
-  right:-35px;
-  background:var(--accent);
-  color:#fff;
-  padding:4px 40px;
-  font-size:11px;
-  font-weight:700;
-  letter-spacing:0.5px;
-  transform:rotate(45deg);
-  box-shadow:0 2px 8px rgba(0,0,0,0.15);
-}
-
-.project-route {
-  font-size:13px;
-  color:var(--accent);
-  font-weight:600;
-  margin-bottom:12px;
-  font-family:'JetBrains Mono',monospace;
-}
-
-.project-card h3 {
-  font-size:1.35rem;
-  font-weight:700;
-  margin-bottom:14px;
-  color:var(--ink);
-}
-
-.project-card p {
-  color:var(--muted);
-  margin-bottom:20px;
-  line-height:1.7;
-  flex-grow:1;
-}
-
-.demo-link {
-  display:inline-flex;
-  align-items:center;
-  gap:6px;
-  color:var(--success);
-  font-weight:600;
-  text-decoration:none;
-  margin-bottom:16px;
-  font-size:15px;
-}
-
-.demo-link:hover {
-  text-decoration:underline;
-}
-
-.screenshots-grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:8px;
-  margin:16px 0 20px;
-  border-radius:8px;
-  overflow:hidden;
-}
-
-.screenshots-grid img {
-  width:100%;
-  height:120px;
-  object-fit:cover;
-  cursor:pointer;
-  transition:all 0.2s;
-  border:1px solid var(--line);
-}
-
-.screenshots-grid img:hover {
-  transform:scale(1.05);
-  z-index:2;
-  box-shadow:var(--shadow-lg);
-}
-
-.tech-tags {
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-  margin-bottom:16px;
-}
-
-.tech-tag {
-  font-size:12px;
-  padding:4px 10px;
-  background:var(--code-bg);
-  border:1px solid var(--line);
-  border-radius:6px;
-  color:var(--muted);
-  font-weight:500;
-}
-
-.project-links {
-  display:flex;
-  gap:12px;
-  margin-top:auto;
-  padding-top:16px;
-  border-top:1px solid var(--line);
-}
-
-.project-link {
-  color:var(--accent);
-  text-decoration:none;
-  font-weight:600;
-  font-size:14px;
-  transition:color 0.2s;
-}
-
-.project-link:hover {
-  color:var(--accent-hover);
-  text-decoration:underline;
-}
-
-/* Skills Section */
-.skills-grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));
-  gap:24px;
-}
-
-.skill-category {
-  background:var(--surface);
-  border:1px solid var(--line);
-  border-radius:12px;
-  padding:24px;
-  box-shadow:var(--shadow);
-}
-
-.skill-category h3 {
-  font-size:1.1rem;
-  font-weight:700;
-  margin-bottom:16px;
-  color:var(--ink);
-  display:flex;
-  align-items:center;
-  gap:8px;
-}
-
-.skill-icon {
-  color:var(--accent);
-  font-size:1.2rem;
-}
-
-.skill-list {
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-}
-
-.skill-item {
-  background:var(--code-bg);
-  color:var(--ink-secondary);
-  padding:6px 12px;
-  border-radius:6px;
-  font-size:14px;
-  font-weight:500;
-  border:1px solid var(--line);
-}
-
-/* Footer */
-footer {
-  padding:60px 0;
-  border-top:1px solid var(--line);
-  background:var(--surface);
-}
-
-footer h2 {
-  font-size:2rem;
-  margin-bottom:16px;
-}
-
-footer p {
-  font-size:1.1rem;
-  color:var(--muted);
-  max-width:600px;
-  margin-bottom:32px;
-}
-
-.contact-info {
-  display:flex;
-  gap:24px;
-  flex-wrap:wrap;
-}
-
-.contact-link {
-  color:var(--accent);
-  text-decoration:none;
-  font-weight:600;
-  font-size:1.05rem;
-  transition:color 0.2s;
-}
-
-.contact-link:hover {
-  color:var(--accent-hover);
-  text-decoration:underline;
-}
-
-/* Lightbox */
-.lightbox {
-  display:none;
-  position:fixed;
-  top:0;
-  left:0;
-  width:100%;
-  height:100%;
-  background:rgba(0,0,0,0.95);
-  z-index:9999;
-  align-items:center;
-  justify-content:center;
-  padding:20px;
-  cursor:pointer;
-}
-
-.lightbox.active {
-  display:flex;
-}
-
-.lightbox img {
-  max-width:95%;
-  max-height:95%;
-  border-radius:8px;
-  box-shadow:0 20px 60px rgba(0,0,0,0.5);
-}
-
-.lightbox-close {
-  position:absolute;
-  top:24px;
-  right:32px;
-  color:#fff;
-  font-size:48px;
-  font-weight:300;
-  cursor:pointer;
-  user-select:none;
-  transition:color 0.2s;
-  line-height:1;
-}
-
-.lightbox-close:hover {
-  color:var(--accent);
-}
-
-/* Responsive Design */
-@media (max-width:900px){
-  .timeline-item {
-    grid-template-columns:140px 1fr;
-    gap:24px;
-  }
-}
-
-@media (max-width:768px){
-  section { padding:56px 0; }
-  .hero { padding:48px 0 40px; }
-
-  .timeline-item {
-    grid-template-columns:1fr;
-    gap:8px;
-    padding:24px 0;
-  }
-
-  .screenshots-grid img {
-    height:140px;
-  }
-
-  nav .links {
-    gap:20px;
-  }
-
-  h1 {
-    font-size:clamp(2rem,8vw,2.5rem);
-  }
-
-  h2 {
-    font-size:1.6rem;
-    margin-bottom:24px;
-  }
-
-  .section-intro { margin-bottom:32px; font-size:1rem; }
-
-  .project-card { padding:22px; }
-  .projects-grid { gap:20px; }
-
-  .hero-highlight { padding:16px; margin:24px 0; }
-  .hero-highlight pre { font-size:12.5px; }
-
-  footer { padding:48px 0; }
-  footer h2 { font-size:1.6rem; }
-  footer p { font-size:1rem; }
-}
-
-@media (max-width:560px){
-  .container {
-    padding:0 max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left));
-  }
-
-  /* Brand on its own row, links in a scrollable row below */
-  nav { padding:10px 0; }
-  nav .container {
-    flex-wrap:wrap;
-    gap:6px;
-  }
-  nav .links {
-    width:100%;
-    gap:4px;
-    overflow-x:auto;
-    scrollbar-width:none;
-    -webkit-overflow-scrolling:touch;
-  }
-  nav .links::-webkit-scrollbar { display:none; }
-  nav .links a {
-    padding:8px 12px 8px 0;
-    white-space:nowrap;
-    font-size:14px;
-  }
-  html { scroll-padding-top:100px; }
-
-  .screenshots-grid {
-    grid-template-columns:1fr;
-  }
-  .screenshots-grid img {
-    height:180px;
-  }
-
-  .code-header { font-size:12.5px; }
-
-  .cta-buttons .btn {
-    flex:1 1 100%;
-    justify-content:center;
-  }
-
-  .contact-info {
-    flex-direction:column;
-    gap:14px;
-  }
-
-  .project-links { flex-wrap:wrap; }
-
-  .lightbox-close { top:12px; right:16px; font-size:40px; }
-}
-
-/* Touch devices: no hover lift, which sticks after a tap */
-@media (hover:none){
-  .project-card:hover,
-  .btn-primary:hover,
-  .screenshots-grid img:hover { transform:none; }
-}
-
-@media (prefers-reduced-motion:reduce){
-  html { scroll-behavior:auto; }
-  * { transition:none !important; }
-}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description"
+    content="Backend Software Engineer specializing in Java Spring Boot, Node.js, REST APIs, and microservices. Building scalable, production-ready systems.">
+  <title>Uzochukwu Ikemdinachi – Backend Software Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fafbfc;
+      --surface: #ffffff;
+      --ink: #0d1117;
+      --ink-secondary: #1f2937;
+      --muted: #6b7280;
+      --muted-light: #9ca3af;
+      --line: #e5e7eb;
+      --line-dark: #d1d5db;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-light: #dbeafe;
+      --success: #10b981;
+      --success-light: #d1fae5;
+      --code-bg: #f3f4f6;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.08);
+      box-sizing: border-box;
+      color-scheme: light;
+    }
+
+    @media (prefers-color-scheme:dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0d1117;
+        --surface: #161b22;
+        --ink: #f0f6fc;
+        --ink-secondary: #e6edf3;
+        --muted: #8b949e;
+        --muted-light: #6e7681;
+        --line: #30363d;
+        --line-dark: #21262d;
+        --accent: #58a6ff;
+        --accent-hover: #79c0ff;
+        --accent-light: #1f2d3d;
+        --success: #3fb950;
+        --success-light: #1a3a2e;
+        --code-bg: #161b22;
+        --shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+        --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.3);
+        color-scheme: dark;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --ink: #f0f6fc;
+      --ink-secondary: #e6edf3;
+      --muted: #8b949e;
+      --muted-light: #6e7681;
+      --line: #30363d;
+      --line-dark: #21262d;
+      --accent: #58a6ff;
+      --accent-hover: #79c0ff;
+      --accent-light: #1f2d3d;
+      --success: #3fb950;
+      --success-light: #1a3a2e;
+      --code-bg: #161b22;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+      --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.3);
+      color-scheme: dark;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 80px;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      overflow-wrap: break-word;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .project-route,
+    .code-header,
+    .contact-link {
+      overflow-wrap: anywhere;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', ui-monospace, Menlo, Monaco, monospace;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 max(24px, env(safe-area-inset-right)) 0 max(24px, env(safe-area-inset-left));
+    }
+
+    /* Navigation */
+    nav {
+      position: sticky;
+      top: 0;
+      background: var(--bg);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      z-index: 100;
+      padding: 16px 0;
+    }
+
+    nav .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    nav .brand {
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--ink);
+    }
+
+    nav .links {
+      display: flex;
+      gap: 32px;
+      align-items: center;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 15px;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 80px 0 60px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--success-light);
+      color: var(--success);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 6vw, 3.75rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 20px;
+      color: var(--ink);
+      letter-spacing: -0.03em;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+      color: var(--muted);
+      max-width: 720px;
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+
+    .hero-highlight {
+      background: var(--code-bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 24px;
+      margin: 32px 0;
+      box-shadow: var(--shadow);
+    }
+
+    .code-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .code-method {
+      color: var(--success);
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .code-status {
+      color: var(--success);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .hero-highlight pre {
+      overflow-x: auto;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .code-key {
+      color: var(--accent);
+    }
+
+    .code-string {
+      color: #d97706;
+    }
+
+    .code-boolean {
+      color: var(--success);
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 32px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 15px;
+      text-decoration: none;
+      transition: all 0.2s;
+      border: 2px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .btn-secondary:hover {
+      background: var(--accent-light);
+    }
+
+    /* Section Styling */
+    section {
+      padding: 80px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 40px;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    .section-intro {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 700px;
+      margin-bottom: 48px;
+      line-height: 1.7;
+    }
+
+    /* Experience Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 0;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 40px;
+      padding: 32px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .timeline-item:last-child {
+      border-bottom: none;
+    }
+
+    .timeline-date {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 14px;
+      padding-top: 4px;
+    }
+
+    .timeline-content h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .timeline-company {
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .timeline-content ul {
+      list-style: none;
+    }
+
+    .timeline-content li {
+      position: relative;
+      padding-left: 24px;
+      margin-bottom: 12px;
+      color: var(--ink-secondary);
+    }
+
+    .timeline-content li:before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .achievement {
+      background: var(--accent-light);
+      border-left: 3px solid var(--accent);
+      padding: 12px 16px;
+      margin-top: 16px;
+      border-radius: 4px;
+    }
+
+    .achievement strong {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+      gap: 28px;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 28px;
+      transition: all 0.3s;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--accent);
+    }
+
+    .project-featured {
+      background: var(--accent-light);
+      border-color: var(--accent);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .featured-badge {
+      position: absolute;
+      top: 16px;
+      right: -35px;
+      background: var(--accent);
+      color: #fff;
+      padding: 4px 40px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      transform: rotate(45deg);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .project-route {
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 12px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .project-card h3 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: var(--ink);
+    }
+
+    .project-card p {
+      color: var(--muted);
+      margin-bottom: 20px;
+      line-height: 1.7;
+      flex-grow: 1;
+    }
+
+    .demo-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--success);
+      font-weight: 600;
+      text-decoration: none;
+      margin-bottom: 16px;
+      font-size: 15px;
+    }
+
+    .demo-link:hover {
+      text-decoration: underline;
+    }
+
+    .screenshots-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 16px 0 20px;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .screenshots-grid img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: 1px solid var(--line);
+    }
+
+    .screenshots-grid img:hover {
+      transform: scale(1.05);
+      z-index: 2;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tech-tag {
+      font-size: 12px;
+      padding: 4px 10px;
+      background: var(--code-bg);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .project-links {
+      display: flex;
+      gap: 12px;
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .project-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      transition: color 0.2s;
+    }
+
+    .project-link:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+
+    /* Skills Section */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+      gap: 24px;
+    }
+
+    .skill-category {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .skill-category h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-item {
+      background: var(--code-bg);
+      color: var(--ink-secondary);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      border: 1px solid var(--line);
+    }
+
+    /* Footer */
+    footer {
+      padding: 60px 0;
+      border-top: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    footer h2 {
+      font-size: 2rem;
+      margin-bottom: 16px;
+    }
+
+    footer p {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 600px;
+      margin-bottom: 32px;
+    }
+
+    .contact-info {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .contact-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.05rem;
+      transition: color 0.2s;
+    }
+
+    .contact-link:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.95);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: pointer;
+    }
+
+    .lightbox.active {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 95%;
+      max-height: 95%;
+      border-radius: 8px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 24px;
+      right: 32px;
+      color: #fff;
+      font-size: 48px;
+      font-weight: 300;
+      cursor: pointer;
+      user-select: none;
+      transition: color 0.2s;
+      line-height: 1;
+    }
+
+    .lightbox-close:hover {
+      color: var(--accent);
+    }
+
+    /* Responsive Design */
+    @media (max-width:900px) {
+      .timeline-item {
+        grid-template-columns: 140px 1fr;
+        gap: 24px;
+      }
+    }
+
+    @media (max-width:768px) {
+      section {
+        padding: 56px 0;
+      }
+
+      .hero {
+        padding: 48px 0 40px;
+      }
+
+      .timeline-item {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding: 24px 0;
+      }
+
+      .screenshots-grid img {
+        height: 140px;
+      }
+
+      nav .links {
+        gap: 20px;
+      }
+
+      h1 {
+        font-size: clamp(2rem, 8vw, 2.5rem);
+      }
+
+      h2 {
+        font-size: 1.6rem;
+        margin-bottom: 24px;
+      }
+
+      .section-intro {
+        margin-bottom: 32px;
+        font-size: 1rem;
+      }
+
+      .project-card {
+        padding: 22px;
+      }
+
+      .projects-grid {
+        gap: 20px;
+      }
+
+      .hero-highlight {
+        padding: 16px;
+        margin: 24px 0;
+      }
+
+      .hero-highlight pre {
+        font-size: 12.5px;
+      }
+
+      footer {
+        padding: 48px 0;
+      }
+
+      footer h2 {
+        font-size: 1.6rem;
+      }
+
+      footer p {
+        font-size: 1rem;
+      }
+    }
+
+    @media (max-width:560px) {
+      .container {
+        padding: 0 max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left));
+      }
+
+      /* Brand on its own row, links in a scrollable row below */
+      nav {
+        padding: 10px 0;
+      }
+
+      nav .container {
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      nav .links {
+        width: 100%;
+        gap: 4px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      nav .links::-webkit-scrollbar {
+        display: none;
+      }
+
+      nav .links a {
+        padding: 8px 12px 8px 0;
+        white-space: nowrap;
+        font-size: 14px;
+      }
+
+      html {
+        scroll-padding-top: 100px;
+      }
+
+      .screenshots-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .screenshots-grid img {
+        height: 180px;
+      }
+
+      .code-header {
+        font-size: 12.5px;
+      }
+
+      .cta-buttons .btn {
+        flex: 1 1 100%;
+        justify-content: center;
+      }
+
+      .contact-info {
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .project-links {
+        flex-wrap: wrap;
+      }
+
+      .lightbox-close {
+        top: 12px;
+        right: 16px;
+        font-size: 40px;
+      }
+    }
+
+    /* Touch devices: no hover lift, which sticks after a tap */
+    @media (hover:none) {
+
+      .project-card:hover,
+      .btn-primary:hover,
+      .screenshots-grid img:hover {
+        transform: none;
+      }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      * {
+        transition: none !important;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-<nav>
-  <div class="container">
-    <div class="brand mono">uzo.dev</div>
-    <div class="links">
-      <a href="#experience">Experience</a>
-      <a href="#projects">Projects</a>
-      <a href="#skills">Skills</a>
-      <a href="#contact">Contact</a>
-    </div>
-  </div>
-</nav>
-
-<main>
-  <section class="hero">
+  <nav>
     <div class="container">
-      <div class="hero-badge">✓ Available for opportunities</div>
-      <h1>Building backends that scale, secure, and ship.</h1>
-      <p class="hero-subtitle">Backend Software Engineer specializing in Java Spring Boot and Node.js. I architect REST APIs, design relational data models, and build production-grade microservices. Currently turning caffeine into code at Jimcol Resources.</p>
+      <div class="brand mono">uzo.dev</div>
+      <div class="links">
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
 
-      <div class="hero-highlight">
-        <div class="code-header mono">
-          <span><span class="code-method">GET</span> /api/v1/engineers/uzochukwu</span>
-          <span class="code-status">200 OK</span>
-        </div>
-        <pre class="mono"><code>{
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-badge">✓ Available for opportunities</div>
+        <h1>Building backends that scale, secure, and ship.</h1>
+        <p class="hero-subtitle">I build the part of software nobody sees and everybody depends on. My code tracks a
+          live vehicle fleet at Jimcol Resources and moved real money through a WhatsApp fintech. I work mostly in
+          Java Spring Boot and Node.js.</p>
+
+        <div class="hero-highlight">
+          <div class="code-header mono">
+            <span><span class="code-method">GET</span> /api/v1/engineers/uzochukwu</span>
+            <span class="code-status">200 OK</span>
+          </div>
+          <pre class="mono"><code>{
   <span class="code-key">"name"</span>: <span class="code-string">"Uzochukwu Ikemdinachi"</span>,
   <span class="code-key">"role"</span>: <span class="code-string">"Backend Software Engineer"</span>,
   <span class="code-key">"location"</span>: <span class="code-string">"Abuja, Nigeria"</span>,
@@ -766,316 +849,347 @@ footer p {
     <span class="code-string">"REST API Architecture"</span>,
     <span class="code-string">"Microservices"</span>
   ],
-  <span class="code-key">"databases"</span>: [<span class="code-string">"PostgreSQL"</span>, <span class="code-string">"Oracle SQL"</span>],
+  <span class="code-key">"databases"</span>: [<span class="code-string">"PostgreSQL"</span>, <span class="code-string">"MongoDB"</span>],
   <span class="code-key">"devOps"</span>: [<span class="code-string">"Docker"</span>, <span class="code-string">"Git"</span>, <span class="code-string">"CI/CD"</span>],
   <span class="code-key">"education"</span>: <span class="code-string">"B.Sc. Software Engineering, Babcock University"</span>,
   <span class="code-key">"status"</span>: <span class="code-boolean">available</span>
 }</code></pre>
+        </div>
+
+        <div class="cta-buttons">
+          <a href="mailto:uzochukwuikemdinachi@gmail.com" class="btn btn-primary">Get in touch</a>
+          <a href="https://github.com/Cavsteeek" target="_blank" rel="noopener" class="btn btn-secondary">GitHub</a>
+          <a href="https://linkedin.com/in/uzoikemdinachi" target="_blank" rel="noopener"
+            class="btn btn-secondary">LinkedIn</a>
+        </div>
       </div>
+    </section>
 
-      <div class="cta-buttons">
-        <a href="mailto:uzochukwuikemdinachi@gmail.com" class="btn btn-primary">Get in touch</a>
-        <a href="https://github.com/Cavsteeek" target="_blank" rel="noopener" class="btn btn-secondary">GitHub</a>
-        <a href="https://linkedin.com/in/uzoikemdinachi" target="_blank" rel="noopener" class="btn btn-secondary">LinkedIn</a>
-      </div>
-    </div>
-  </section>
+    <section id="experience">
+      <div class="container">
+        <h2>Professional Experience</h2>
+        <p class="section-intro">From fintech payment integrations to fleet management systems, I've built production
+          systems that solve real business problems.</p>
 
-  <section id="experience">
-    <div class="container">
-      <h2>Professional Experience</h2>
-      <p class="section-intro">From fintech payment integrations to fleet management systems, I've built production systems that solve real business problems.</p>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-date mono">2026 – Present</div>
+            <div class="timeline-content">
+              <h3>(NYSC) Software Engineer</h3>
+              <span class="timeline-company">Jimcol Resources Ltd.</span>
+              <ul>
+                <li>Architected and deployed the <strong>Vehicle Particulars Management System (VPMS)</strong> from
+                  scratch, managing 9+ active vehicles with automated compliance tracking</li>
+                <li>Designed normalized relational schema for vehicle documents (licenses, insurance, roadworthiness)
+                  with temporal tracking and audit logging on every state change</li>
+                <li>Implemented automated expiry notification system that alerts stakeholders 7, 3, and 1 days before
+                  document expiration, reducing compliance violations to zero</li>
+                <li>Built role-based access control system with admin dashboard for real-time fleet monitoring and
+                  document management</li>
+                <li>Managed complete IT infrastructure: deployed workstations, configured network architecture, and
+                  maintained 99.9% system uptime</li>
+              </ul>
+              <div class="achievement">
+                <strong>Impact:</strong> Eliminated manual tracking overhead, reduced document expiration incidents by
+                100%, and provided real-time visibility into fleet compliance status
+              </div>
+            </div>
+          </div>
 
-      <div class="timeline">
-        <div class="timeline-item">
-          <div class="timeline-date mono">2026 – Present</div>
-          <div class="timeline-content">
-            <h3>NYSC Software Engineer</h3>
-            <span class="timeline-company">Jimcol Resources Ltd.</span>
-            <ul>
-              <li>Architected and deployed the <strong>Vehicle Particulars Management System (VPMS)</strong> from scratch, managing 9+ active vehicles with automated compliance tracking</li>
-              <li>Designed normalized relational schema for vehicle documents (licenses, insurance, roadworthiness) with temporal tracking and audit logging on every state change</li>
-              <li>Implemented automated expiry notification system that alerts stakeholders 7, 3, and 1 days before document expiration, reducing compliance violations to zero</li>
-              <li>Built role-based access control system with admin dashboard for real-time fleet monitoring and document management</li>
-              <li>Managed complete IT infrastructure: deployed workstations, configured network architecture, and maintained 99.9% system uptime</li>
-            </ul>
-            <div class="achievement">
-              <strong>Impact:</strong> Eliminated manual tracking overhead, reduced document expiration incidents by 100%, and provided real-time visibility into fleet compliance status
+          <div class="timeline-item">
+            <div class="timeline-date mono">2025 – 2026</div>
+            <div class="timeline-content">
+              <h3>Backend Developer Intern</h3>
+              <span class="timeline-company">Quic Technologies Ltd.</span>
+              <ul>
+                <li>Built core backend infrastructure for a <strong>WhatsApp-based fintech platform</strong> using
+                  Node.js and TypeScript, processing real-time payment transactions</li>
+                <li>Integrated <strong>PAGA Payment Gateway</strong> API: implemented transaction initiation, real-time
+                  verification, webhook handling for payment callbacks, and idempotency for retry safety</li>
+                <li>Collaborated with cross-functional team to design RESTful APIs powering an AI conversational bot for
+                  seamless payment flows</li>
+                <li>Implemented comprehensive error handling, transaction logging, and reconciliation workflows for
+                  financial accuracy</li>
+                <li>Wrote automated test suites covering the payment flows ahead of production release</li>
+              </ul>
+              <div class="achievement">
+                <strong>Impact:</strong> Took the platform's payments live: users could pay through PAGA without
+                leaving their WhatsApp chat
+              </div>
             </div>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="timeline-item">
-          <div class="timeline-date mono">2025 – 2026</div>
-          <div class="timeline-content">
-            <h3>Backend Developer Intern</h3>
-            <span class="timeline-company">Quic Technologies Ltd.</span>
-            <ul>
-              <li>Built core backend infrastructure for a <strong>WhatsApp-based fintech platform</strong> using Node.js and TypeScript, processing real-time payment transactions</li>
-              <li>Integrated <strong>PAGA Payment Gateway</strong> API: implemented transaction initiation, real-time verification, webhook handling for payment callbacks, and idempotency for retry safety</li>
-              <li>Collaborated with cross-functional team to design RESTful APIs powering an AI conversational bot for seamless payment flows</li>
-              <li>Implemented comprehensive error handling, transaction logging, and reconciliation workflows for financial accuracy</li>
-              <li>Wrote automated test suites to validate payment flows and ensure zero transaction failures during production deployment</li>
-            </ul>
-            <div class="achievement">
-              <strong>Impact:</strong> Successfully launched payment integration handling live transactions, with zero failed payments and seamless user experience through WhatsApp
+    <section id="projects">
+      <div class="container">
+        <h2>Featured Projects</h2>
+        <p class="section-intro">Production applications and open-source work demonstrating expertise in full-stack
+          architecture, database design, and DevOps.</p>
+
+        <div class="projects-grid">
+
+          <!-- VPMS - Featured -->
+          <div class="project-card project-featured">
+            <div class="featured-badge">PRODUCTION</div>
+            <div class="project-route mono">GET /api/vehicles/expiring</div>
+            <h3>Vehicle Particulars Management System</h3>
+            <p>Enterprise fleet management platform serving Jimcol Resources' logistics operations. Tracks vehicle
+              documents, automates compliance notifications, and provides real-time fleet health dashboard. Built with
+              relational database design principles, temporal data modeling, and comprehensive audit trails.</p>
+
+            <a href="https://vpms.onrender.com" target="_blank" rel="noopener" class="demo-link">🔗 View Live
+              Application</a>
+
+            <div class="screenshots-grid">
+              <img src="screenshots/vpms-login.png" alt="VPMS Login" onclick="openLightbox(this.src)">
+              <img src="screenshots/vpms-dashboard-1.png" alt="VPMS Fleet Dashboard" onclick="openLightbox(this.src)">
+              <img src="screenshots/vpms-dashboard-2.png" alt="VPMS Details" onclick="openLightbox(this.src)">
+            </div>
+
+            <div class="tech-tags">
+              <span class="tech-tag">Node.js</span>
+              <span class="tech-tag">PostgreSQL</span>
+              <span class="tech-tag">Automated Notifications</span>
+              <span class="tech-tag">Audit Logging</span>
+              <span class="tech-tag">RBAC</span>
+              <span class="tech-tag">Render</span>
+            </div>
+
+            <div class="project-links">
+              <a href="https://github.com/Cavsteeek/Vehicle-Information-Tracking-System" target="_blank" rel="noopener"
+                class="project-link">View Source →</a>
             </div>
           </div>
+
+          <!-- Villa Park Menu - Featured -->
+          <div class="project-card project-featured">
+            <div class="featured-badge">PRODUCTION</div>
+            <div class="project-route mono">GET /api/menu</div>
+            <h3>Villa Park Restaurant Platform</h3>
+            <p>Full-stack restaurant management system with public menu interface and admin panel. Features real-time
+              inventory management, category-based menu organization, image uploads, and dark mode. Deployed on Vercel
+              with optimized asset delivery and responsive design.</p>
+
+            <a href="https://villa-park.vercel.app" target="_blank" rel="noopener" class="demo-link">🔗 View Live
+              Application</a>
+
+            <div class="screenshots-grid">
+              <img src="screenshots/villapark-light.png" alt="Villa Park Light Mode" onclick="openLightbox(this.src)">
+              <img src="screenshots/villapark-dark.png" alt="Villa Park Dark Mode" onclick="openLightbox(this.src)">
+              <img src="screenshots/villapark-admin-inventory.png" alt="Admin Panel" onclick="openLightbox(this.src)">
+            </div>
+
+            <div class="tech-tags">
+              <span class="tech-tag">HTML/CSS/JavaScript</span>
+              <span class="tech-tag">Admin Dashboard</span>
+              <span class="tech-tag">Dark Mode</span>
+              <span class="tech-tag">Image Uploads</span>
+              <span class="tech-tag">Vercel</span>
+            </div>
+
+            <div class="project-links">
+              <a href="https://github.com/Cavsteeek/Villa-Park-Menu" target="_blank" rel="noopener"
+                class="project-link">View Source →</a>
+            </div>
+          </div>
+
+          <!-- Job Application Tracker -->
+          <div class="project-card">
+            <div class="project-route mono">POST /api/applications</div>
+            <h3>Job Application Tracker API</h3>
+            <p>Spring Boot REST API for managing job applications with automated email notifications. Features request
+              validation, PostgreSQL persistence, Brevo email integration, and full Docker containerization.
+              Demonstrates clean architecture and professional API design patterns.</p>
+
+            <div class="tech-tags">
+              <span class="tech-tag">Spring Boot</span>
+              <span class="tech-tag">PostgreSQL</span>
+              <span class="tech-tag">Brevo Email API</span>
+              <span class="tech-tag">Docker</span>
+              <span class="tech-tag">Bean Validation</span>
+            </div>
+
+            <div class="project-links">
+              <a href="https://github.com/Cavsteeek/JobApplicationTrackerAPI" target="_blank" rel="noopener"
+                class="project-link">View Source →</a>
+            </div>
+          </div>
+
+          <!-- E-commerce Microservices -->
+          <div class="project-card">
+            <div class="project-route mono">GET /api/{catalog|orders|inventory}</div>
+            <h3>E-commerce Microservices Platform</h3>
+            <p>Distributed system architecture with independently deployable catalog, order, and inventory services.
+              Each service runs in isolated Docker containers, enabling independent scaling and zero-downtime
+              deployments. Demonstrates microservices design patterns and containerization best practices.</p>
+
+            <div class="tech-tags">
+              <span class="tech-tag">Microservices</span>
+              <span class="tech-tag">Docker Compose</span>
+              <span class="tech-tag">Service Isolation</span>
+              <span class="tech-tag">Independent Scaling</span>
+              <span class="tech-tag">REST APIs</span>
+            </div>
+          </div>
+
+          <!-- Event Management System -->
+          <div class="project-card">
+            <div class="project-route mono">POST /api/events/{id}/register</div>
+            <h3>Event Management API</h3>
+            <p>Spring Boot backend for event creation, registration handling, and attendance tracking. Implements
+              JWT-based stateless authentication, role-based authorization, and PostgreSQL storage with optimized
+              queries for event analytics.</p>
+
+            <div class="tech-tags">
+              <span class="tech-tag">Spring Boot</span>
+              <span class="tech-tag">JWT Authentication</span>
+              <span class="tech-tag">PostgreSQL</span>
+              <span class="tech-tag">Spring Security</span>
+            </div>
+          </div>
+
+          <!-- Bookstore Application -->
+          <div class="project-card">
+            <div class="project-route mono">POST /api/cart/checkout</div>
+            <h3>Full-Stack Bookstore Application</h3>
+            <p>Spring Boot REST API serving a Vue.js frontend with complete e-commerce functionality: product catalog,
+              shopping cart, checkout flow, and order management. Demonstrates full-stack integration and modern
+              frontend-backend communication patterns.</p>
+
+            <div class="tech-tags">
+              <span class="tech-tag">Spring Boot</span>
+              <span class="tech-tag">Vue.js</span>
+              <span class="tech-tag">REST API</span>
+              <span class="tech-tag">E-commerce</span>
+            </div>
+          </div>
+
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="projects">
+    <section id="skills">
+      <div class="container">
+        <h2>Technical Skills</h2>
+        <p class="section-intro">Modern backend technologies and tools I work with to build scalable, production-ready
+          systems.</p>
+
+        <div class="skills-grid">
+
+          <div class="skill-category">
+            <h3>Backend Frameworks</h3>
+            <div class="skill-list">
+              <span class="skill-item">Java Spring Boot</span>
+              <span class="skill-item">Express.js</span>
+              <span class="skill-item">FastAPI</span>
+              <span class="skill-item">Node.js</span>
+            </div>
+          </div>
+
+          <div class="skill-category">
+            <h3>Databases</h3>
+            <div class="skill-list">
+              <span class="skill-item">PostgreSQL</span>
+              <span class="skill-item">MongoDB</span>
+              <span class="skill-item">Relational Design</span>
+            </div>
+          </div>
+
+          <div class="skill-category">
+            <h3>Languages</h3>
+            <div class="skill-list">
+              <span class="skill-item">Java</span>
+              <span class="skill-item">TypeScript</span>
+              <span class="skill-item">JavaScript</span>
+              <span class="skill-item">Python</span>
+              <span class="skill-item">SQL</span>
+            </div>
+          </div>
+
+          <div class="skill-category">
+            <h3>DevOps & Tools</h3>
+            <div class="skill-list">
+              <span class="skill-item">Docker</span>
+              <span class="skill-item">Git/GitHub</span>
+              <span class="skill-item">CI/CD</span>
+            </div>
+          </div>
+
+          <div class="skill-category">
+            <h3>Architecture & Patterns</h3>
+            <div class="skill-list">
+              <span class="skill-item">REST API Design</span>
+              <span class="skill-item">Microservices</span>
+              <span class="skill-item">MVC Pattern</span>
+            </div>
+          </div>
+
+          <div class="skill-category">
+            <h3>Security & Auth</h3>
+            <div class="skill-list">
+              <span class="skill-item">JWT</span>
+              <span class="skill-item">OAuth 2.0</span>
+              <span class="skill-item">Spring Security</span>
+              <span class="skill-item">RBAC</span>
+            </div>
+          </div>
+
+        </div>
+
+        <div
+          style="margin-top:48px;padding:24px;background:var(--code-bg);border-radius:12px;border:1px solid var(--line);">
+          <h3 style="margin-bottom:12px;font-size:1.1rem;">Credentials & Certifications</h3>
+          <p style="color:var(--muted);line-height:1.7;">
+            <strong>GMCPN</strong> – Computer Professionals Registration Council of Nigeria
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="contact">
     <div class="container">
-      <h2>Featured Projects</h2>
-      <p class="section-intro">Production applications and open-source work demonstrating expertise in full-stack architecture, database design, and DevOps.</p>
-
-      <div class="projects-grid">
-
-        <!-- VPMS - Featured -->
-        <div class="project-card project-featured">
-          <div class="featured-badge">PRODUCTION</div>
-          <div class="project-route mono">GET /api/vehicles/expiring</div>
-          <h3>Vehicle Particulars Management System</h3>
-          <p>Enterprise fleet management platform serving Jimcol Resources' logistics operations. Tracks vehicle documents, automates compliance notifications, and provides real-time fleet health dashboard. Built with relational database design principles, temporal data modeling, and comprehensive audit trails.</p>
-
-          <a href="https://vpms.onrender.com" target="_blank" rel="noopener" class="demo-link">🔗 View Live Application</a>
-
-          <div class="screenshots-grid">
-            <img src="screenshots/vpms-login.png" alt="VPMS Login" onclick="openLightbox(this.src)">
-            <img src="screenshots/vpms-dashboard-1.png" alt="VPMS Fleet Dashboard" onclick="openLightbox(this.src)">
-            <img src="screenshots/vpms-dashboard-2.png" alt="VPMS Details" onclick="openLightbox(this.src)">
-          </div>
-
-          <div class="tech-tags">
-            <span class="tech-tag">Node.js</span>
-            <span class="tech-tag">PostgreSQL</span>
-            <span class="tech-tag">Automated Notifications</span>
-            <span class="tech-tag">Audit Logging</span>
-            <span class="tech-tag">RBAC</span>
-            <span class="tech-tag">Render</span>
-          </div>
-
-          <div class="project-links">
-            <a href="https://github.com/Cavsteeek/Vehicle-Information-Tracking-System" target="_blank" rel="noopener" class="project-link">View Source →</a>
-          </div>
-        </div>
-
-        <!-- Villa Park Menu - Featured -->
-        <div class="project-card project-featured">
-          <div class="featured-badge">PRODUCTION</div>
-          <div class="project-route mono">GET /api/menu</div>
-          <h3>Villa Park Restaurant Platform</h3>
-          <p>Full-stack restaurant management system with public menu interface and admin panel. Features real-time inventory management, category-based menu organization, image uploads, and dark mode. Deployed on Vercel with optimized asset delivery and responsive design.</p>
-
-          <a href="https://villa-park.vercel.app" target="_blank" rel="noopener" class="demo-link">🔗 View Live Application</a>
-
-          <div class="screenshots-grid">
-            <img src="screenshots/villapark-light.png" alt="Villa Park Light Mode" onclick="openLightbox(this.src)">
-            <img src="screenshots/villapark-dark.png" alt="Villa Park Dark Mode" onclick="openLightbox(this.src)">
-            <img src="screenshots/villapark-admin-inventory.png" alt="Admin Panel" onclick="openLightbox(this.src)">
-          </div>
-
-          <div class="tech-tags">
-            <span class="tech-tag">HTML/CSS/JavaScript</span>
-            <span class="tech-tag">Admin Dashboard</span>
-            <span class="tech-tag">Dark Mode</span>
-            <span class="tech-tag">Image Uploads</span>
-            <span class="tech-tag">Vercel</span>
-          </div>
-
-          <div class="project-links">
-            <a href="https://github.com/Cavsteeek/Villa-Park-Menu" target="_blank" rel="noopener" class="project-link">View Source →</a>
-          </div>
-        </div>
-
-        <!-- Job Application Tracker -->
-        <div class="project-card">
-          <div class="project-route mono">POST /api/applications</div>
-          <h3>Job Application Tracker API</h3>
-          <p>Spring Boot REST API for managing job applications with automated email notifications. Features request validation, PostgreSQL persistence, Brevo email integration, and full Docker containerization. Demonstrates clean architecture and professional API design patterns.</p>
-
-          <div class="tech-tags">
-            <span class="tech-tag">Spring Boot</span>
-            <span class="tech-tag">PostgreSQL</span>
-            <span class="tech-tag">Brevo Email API</span>
-            <span class="tech-tag">Docker</span>
-            <span class="tech-tag">Bean Validation</span>
-          </div>
-
-          <div class="project-links">
-            <a href="https://github.com/Cavsteeek/JobApplicationTrackerAPI" target="_blank" rel="noopener" class="project-link">View Source →</a>
-          </div>
-        </div>
-
-        <!-- E-commerce Microservices -->
-        <div class="project-card">
-          <div class="project-route mono">GET /api/{catalog|orders|inventory}</div>
-          <h3>E-commerce Microservices Platform</h3>
-          <p>Distributed system architecture with independently deployable catalog, order, and inventory services. Each service runs in isolated Docker containers, enabling independent scaling and zero-downtime deployments. Demonstrates microservices design patterns and containerization best practices.</p>
-
-          <div class="tech-tags">
-            <span class="tech-tag">Microservices</span>
-            <span class="tech-tag">Docker Compose</span>
-            <span class="tech-tag">Service Isolation</span>
-            <span class="tech-tag">Independent Scaling</span>
-            <span class="tech-tag">REST APIs</span>
-          </div>
-        </div>
-
-        <!-- Event Management System -->
-        <div class="project-card">
-          <div class="project-route mono">POST /api/events/{id}/register</div>
-          <h3>Event Management API</h3>
-          <p>Spring Boot backend for event creation, registration handling, and attendance tracking. Implements JWT-based stateless authentication, role-based authorization, and PostgreSQL storage with optimized queries for event analytics.</p>
-
-          <div class="tech-tags">
-            <span class="tech-tag">Spring Boot</span>
-            <span class="tech-tag">JWT Authentication</span>
-            <span class="tech-tag">PostgreSQL</span>
-            <span class="tech-tag">Spring Security</span>
-          </div>
-        </div>
-
-        <!-- Bookstore Application -->
-        <div class="project-card">
-          <div class="project-route mono">POST /api/cart/checkout</div>
-          <h3>Full-Stack Bookstore Application</h3>
-          <p>Spring Boot REST API serving a Vue.js frontend with complete e-commerce functionality: product catalog, shopping cart, checkout flow, and order management. Demonstrates full-stack integration and modern frontend-backend communication patterns.</p>
-
-          <div class="tech-tags">
-            <span class="tech-tag">Spring Boot</span>
-            <span class="tech-tag">Vue.js</span>
-            <span class="tech-tag">REST API</span>
-            <span class="tech-tag">E-commerce</span>
-          </div>
-        </div>
-
+      <h2>Let's Build Something Great</h2>
+      <p>I'm actively seeking backend engineering opportunities where I can contribute to building scalable,
+        production-grade systems. Open to remote roles and relocation.</p>
+      <div class="contact-info">
+        <a href="mailto:uzochukwuikemdinachi@gmail.com" class="contact-link">uzochukwuikemdinachi@gmail.com</a>
+        <a href="tel:+2347041500989" class="contact-link">+234 704 150 0989</a>
+        <a href="https://github.com/Cavsteeek" target="_blank" rel="noopener" class="contact-link">GitHub</a>
+        <a href="https://linkedin.com/in/uzoikemdinachi" target="_blank" rel="noopener"
+          class="contact-link">LinkedIn</a>
       </div>
     </div>
-  </section>
+  </footer>
 
-  <section id="skills">
-    <div class="container">
-      <h2>Technical Skills</h2>
-      <p class="section-intro">Modern backend technologies and tools I work with to build scalable, production-ready systems.</p>
-
-      <div class="skills-grid">
-
-        <div class="skill-category">
-          <h3><span class="skill-icon">⚙️</span> Backend Frameworks</h3>
-          <div class="skill-list">
-            <span class="skill-item">Java Spring Boot</span>
-            <span class="skill-item">Express.js</span>
-            <span class="skill-item">FastAPI</span>
-            <span class="skill-item">Node.js</span>
-          </div>
-        </div>
-
-        <div class="skill-category">
-          <h3><span class="skill-icon">💾</span> Databases</h3>
-          <div class="skill-list">
-            <span class="skill-item">PostgreSQL</span>
-            <span class="skill-item">Oracle SQL</span>
-            <span class="skill-item">Relational Design</span>
-            <span class="skill-item">Query Optimization</span>
-          </div>
-        </div>
-
-        <div class="skill-category">
-          <h3><span class="skill-icon">💻</span> Languages</h3>
-          <div class="skill-list">
-            <span class="skill-item">Java</span>
-            <span class="skill-item">TypeScript</span>
-            <span class="skill-item">JavaScript</span>
-            <span class="skill-item">Python</span>
-            <span class="skill-item">SQL</span>
-          </div>
-        </div>
-
-        <div class="skill-category">
-          <h3><span class="skill-icon">🔧</span> DevOps & Tools</h3>
-          <div class="skill-list">
-            <span class="skill-item">Docker</span>
-            <span class="skill-item">Git/GitHub</span>
-            <span class="skill-item">CI/CD</span>
-            <span class="skill-item">Linux</span>
-          </div>
-        </div>
-
-        <div class="skill-category">
-          <h3><span class="skill-icon">🏗️</span> Architecture & Patterns</h3>
-          <div class="skill-list">
-            <span class="skill-item">REST API Design</span>
-            <span class="skill-item">Microservices</span>
-            <span class="skill-item">MVC Pattern</span>
-            <span class="skill-item">Clean Architecture</span>
-          </div>
-        </div>
-
-        <div class="skill-category">
-          <h3><span class="skill-icon">🔐</span> Security & Auth</h3>
-          <div class="skill-list">
-            <span class="skill-item">JWT</span>
-            <span class="skill-item">OAuth 2.0</span>
-            <span class="skill-item">Spring Security</span>
-            <span class="skill-item">RBAC</span>
-          </div>
-        </div>
-
-      </div>
-
-      <div style="margin-top:48px;padding:24px;background:var(--code-bg);border-radius:12px;border:1px solid var(--line);">
-        <h3 style="margin-bottom:12px;font-size:1.1rem;">Credentials & Certifications</h3>
-        <p style="color:var(--muted);line-height:1.7;">
-          <strong>GMCPN</strong> – Computer Professionals Registration Council of Nigeria<br>
-          <strong>Cisco Networking Academy</strong> – Introduction to IoT<br>
-          <strong>NYSC</strong> – National Youth Service Corps Certificate
-        </p>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<footer id="contact">
-  <div class="container">
-    <h2>Let's Build Something Great</h2>
-    <p>I'm actively seeking backend engineering opportunities where I can contribute to building scalable, production-grade systems. Open to remote roles and relocation.</p>
-    <div class="contact-info">
-      <a href="mailto:uzochukwuikemdinachi@gmail.com" class="contact-link">uzochukwuikemdinachi@gmail.com</a>
-      <a href="tel:+2347041500989" class="contact-link">+234 704 150 0989</a>
-      <a href="https://github.com/Cavsteeek" target="_blank" rel="noopener" class="contact-link">GitHub</a>
-      <a href="https://linkedin.com/in/uzoikemdinachi" target="_blank" rel="noopener" class="contact-link">LinkedIn</a>
-    </div>
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <span class="lightbox-close">&times;</span>
+    <img id="lightbox-img" src="" alt="Project Screenshot">
   </div>
-</footer>
 
-<div class="lightbox" id="lightbox" onclick="closeLightbox()">
-  <span class="lightbox-close">&times;</span>
-  <img id="lightbox-img" src="" alt="Project Screenshot">
-</div>
+  <script>
+    function openLightbox(src) {
+      const lightbox = document.getElementById('lightbox');
+      const img = document.getElementById('lightbox-img');
+      lightbox.classList.add('active');
+      img.src = src;
+      document.body.style.overflow = 'hidden';
+    }
 
-<script>
-function openLightbox(src) {
-  const lightbox = document.getElementById('lightbox');
-  const img = document.getElementById('lightbox-img');
-  lightbox.classList.add('active');
-  img.src = src;
-  document.body.style.overflow = 'hidden';
-}
+    function closeLightbox() {
+      const lightbox = document.getElementById('lightbox');
+      lightbox.classList.remove('active');
+      document.body.style.overflow = '';
+    }
 
-function closeLightbox() {
-  const lightbox = document.getElementById('lightbox');
-  lightbox.classList.remove('active');
-  document.body.style.overflow = '';
-}
-
-document.addEventListener('keydown', function(e) {
-  if (e.key === 'Escape') closeLightbox();
-});
-</script>
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeLightbox();
+    });
+  </script>
 
 </body>
+
 </html>
